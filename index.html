@@ -1,19 +1,21 @@
 <!DOCTYPE html>
 <!-- Hallmark · macrostructure: Marquee Hero · genre: playful · theme: custom 知育 (cream/amber/green)
  * nav: N1a minimal (2 destinations: support / privacy) · footer: Ft5 statement + contact
- * enrichment: Tier A CSS-art (bar chart) · motion: none (static page)
- * pre-emit critique: P4 H4 E4 S4 R5 V4 -->
+ * enrichment: real app screenshots (no device frame) · motion: none (static page)
+ * pre-emit critique: P4 H4 E4 S5 R5 V4 -->
 <html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>がんばりおこづかい帳 — 続けるほど伸びる、知育おこづかい帳</title>
-<meta name="description" content="記録するのは親、ポチッと押すだけ。子どもは「続けると得をする」を実際のおこづかいで体で覚える。広告なし・追加課金なしの知育おこづかい帳。">
-<meta property="og:title" content="がんばりおこづかい帳 — つづけるほど、ふえていく。">
-<meta property="og:description" content="親はポチッと押すだけ。子どもは「続けると得をする」を実際のお金で体で覚える、知育おこづかい帳。">
+<title>まごコイン - 複利おこづかい帳 — コインが、コインをうむ。</title>
+<meta name="description" content="タスクを記録すると、コインがびんに落ちる。続けると倍率が上がり、貯めると利息の「こコイン」が生まれる。「複利」をおこづかいで体験できる、親子のための知育おこづかい帳です。">
+<meta property="og:title" content="まごコイン - 複利おこづかい帳 — コインが、コインをうむ。">
+<meta property="og:description" content="続けるとふえる、貯めるとふえる。複利のしくみを、子どもが自分のおこづかいで体験できる知育おこづかい帳。">
 <meta property="og:image" content="https://lfb15345-del.github.io/ganbari-okozukai-support/ogp.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tokens.css">
 <style>
@@ -26,44 +28,49 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--color-focus);outlin
 
 /* nav */
 nav{display:flex;align-items:center;justify-content:space-between;padding:var(--space-md) 0;}
-.brand{font-weight:900;font-size:var(--text-md);text-decoration:none;color:var(--color-ink);display:flex;align-items:center;gap:10px;}
-.brand .dot{width:14px;height:14px;border-radius:50%;background:var(--color-amber);flex:none;}
+.brand{font-weight:900;font-size:var(--text-md);text-decoration:none;color:var(--color-ink);display:flex;align-items:center;gap:10px;white-space:nowrap;}
+.brand img{width:36px;height:36px;border-radius:9px;flex:none;}
 nav .links{display:flex;gap:var(--space-md);}
 nav .links a{font-weight:700;font-size:var(--text-sm);color:var(--color-ink-soft);text-decoration:none;white-space:nowrap;}
 
 /* hero */
 .hero{padding:var(--space-xl) 0 var(--space-2xl);}
-.eyebrow{display:inline-block;font-weight:900;font-size:var(--text-sm);color:#fff;background:var(--color-amber);padding:8px 20px;border-radius:var(--radius-pill);margin-bottom:var(--space-md);}
+.eyebrow{display:inline-block;font-weight:900;font-size:var(--text-sm);color:var(--color-paper-2);background:var(--color-amber);padding:8px 20px;border-radius:var(--radius-pill);margin-bottom:var(--space-md);}
 h1{font-weight:900;font-size:var(--text-display);line-height:1.18;letter-spacing:-.01em;overflow-wrap:anywhere;min-width:0;}
 h1 .g{color:var(--color-green);}
 .hero .sub{margin-top:var(--space-md);font-size:var(--text-md);color:var(--color-ink-soft);max-width:34em;}
 .hero .sub b{color:var(--color-ink);}
-.cta{display:inline-block;margin-top:var(--space-lg);background:var(--color-ink);color:#fff;font-weight:900;font-size:var(--text-md);text-decoration:none;padding:18px 34px;border-radius:var(--radius-pill);transition:transform var(--dur-fast) var(--ease-out);}
+.cta{display:inline-block;margin-top:var(--space-lg);background:var(--color-ink);color:var(--color-paper-2);font-weight:900;font-size:var(--text-md);text-decoration:none;padding:18px 34px;border-radius:var(--radius-pill);white-space:nowrap;transition:transform var(--dur-fast) var(--ease-out);}
 .cta:active{transform:translateY(1px);}
 .cta small{display:block;font-weight:500;font-size:var(--text-sm);opacity:.8;}
 
-/* hero chart (CSS art) */
-.chart{margin-top:var(--space-xl);background:var(--color-green-wash);border-radius:var(--radius-lg);padding:var(--space-lg);}
-.chart .t{font-weight:900;font-size:var(--text-lg);}
-.chart .d{color:var(--color-ink-soft);font-size:var(--text-sm);margin-top:4px;margin-bottom:var(--space-lg);}
-.bars{display:flex;align-items:flex-end;gap:4%;height:200px;}
-.bar{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;}
-.bar .col{width:100%;border-radius:12px 12px 6px 6px;background:var(--color-green);}
-.bar.dim .col{background:#BED7B6;}
-.bar .m{font-weight:900;margin-bottom:8px;}
-.bar.dim .m{color:var(--color-ink-soft);}
-.bar .day{font-weight:700;font-size:var(--text-sm);color:var(--color-ink-soft);margin-top:10px;}
+/* real screenshots */
+.shots{margin-top:var(--space-xl);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-md);}
+.shots figure{min-width:0;}
+.shots img{display:block;width:100%;height:auto;border-radius:var(--radius-md);border:1px solid var(--color-line);}
+.shots figcaption{margin-top:var(--space-sm);font-weight:700;font-size:var(--text-sm);color:var(--color-ink-soft);text-align:center;}
 
 /* sections */
 section{padding:var(--space-xl) 0;}
-.sec-h{font-weight:900;font-size:var(--text-xl);line-height:1.3;margin-bottom:var(--space-sm);}
+.sec-h{font-weight:900;font-size:var(--text-xl);line-height:1.3;margin-bottom:var(--space-sm);overflow-wrap:anywhere;word-break:auto-phrase;}
 .sec-d{color:var(--color-ink-soft);max-width:36em;margin-bottom:var(--space-lg);}
 .sec-d b{color:var(--color-ink);}
-.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-md);}
-.feat{background:var(--color-paper-2);border:2px solid var(--color-line);border-radius:var(--radius-lg);padding:var(--space-lg) var(--space-md);}
-.feat .ic{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:var(--space-sm);font-weight:900;font-size:1.3rem;color:#fff;}
-.feat h3{font-weight:900;font-size:var(--text-md);margin-bottom:6px;}
-.feat p{font-size:var(--text-sm);color:var(--color-ink-soft);}
+
+/* coin colors */
+.coins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-md);}
+.coin{background:var(--color-paper-2);border:2px solid var(--color-line);border-radius:var(--radius-lg);padding:var(--space-lg) var(--space-md);}
+.coin .dot{width:44px;height:44px;border-radius:50%;margin-bottom:var(--space-sm);box-shadow:inset 0 -4px 0 rgba(0,0,0,.12);}
+.coin h3{font-weight:900;font-size:var(--text-md);margin-bottom:4px;}
+.coin p{font-size:var(--text-sm);color:var(--color-ink-soft);}
+
+/* two ways */
+.ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-md);}
+.way{border-radius:var(--radius-lg);padding:var(--space-lg);}
+.way.streak{background:var(--color-blue-wash);}
+.way.save{background:var(--color-green-wash);}
+.way h3{font-weight:900;font-size:var(--text-lg);margin-bottom:var(--space-xs);}
+.way p{color:var(--color-ink-soft);}
+.ways-note{margin-top:var(--space-md);color:var(--color-ink-soft);font-size:var(--text-sm);}
 
 /* parent band */
 .parent{background:var(--color-amber-wash);border-radius:var(--radius-lg);padding:var(--space-lg);display:flex;gap:var(--space-lg);align-items:center;flex-wrap:wrap;}
@@ -72,18 +79,17 @@ section{padding:var(--space-xl) 0;}
 
 /* honesty */
 .honest{background:var(--color-paper-2);border:2px solid var(--color-line);border-radius:var(--radius-lg);padding:var(--space-lg);}
-.honest ul{list-style:none;display:grid;gap:var(--space-sm);margin:var(--space-md) 0;}
-.honest li{display:flex;gap:12px;align-items:baseline;font-weight:700;}
-.honest li::before{content:"✓";color:var(--color-green);font-weight:900;}
+.honest ul{list-style:none;display:grid;gap:var(--space-sm);margin-top:var(--space-md);}
+.honest li{position:relative;padding-left:1.6em;font-weight:700;}
+.honest li::before{content:"✓";position:absolute;left:0;color:var(--color-green);font-weight:900;}
 .honest li small{display:block;font-weight:500;color:var(--color-ink-soft);}
-.honest .once{font-weight:900;color:var(--color-amber-deep);}
 
 /* story */
 .story{border-left:6px solid var(--color-amber);padding-left:var(--space-md);color:var(--color-ink-soft);max-width:38em;}
 .story b{color:var(--color-ink);}
 
 /* cta band */
-.band{background:var(--color-ink);border-radius:var(--radius-lg);padding:var(--space-xl) var(--space-lg);text-align:center;color:#fff;}
+.band{background:var(--color-ink);border-radius:var(--radius-lg);padding:var(--space-xl) var(--space-lg);text-align:center;color:var(--color-paper-2);}
 .band .h{font-weight:900;font-size:var(--text-xl);line-height:1.35;}
 .band .cta{background:var(--color-amber);margin-top:var(--space-md);}
 
@@ -92,14 +98,21 @@ footer{padding:var(--space-xl) 0;color:var(--color-ink-soft);font-size:var(--tex
 footer .links{display:flex;gap:var(--space-md);flex-wrap:wrap;margin-bottom:var(--space-sm);}
 footer a{color:var(--color-ink-soft);font-weight:700;text-decoration:none;white-space:nowrap;}
 
-.sec-h{overflow-wrap:anywhere;}
 @media (max-width:700px){
-  .feats{grid-template-columns:1fr;}
   nav{flex-wrap:wrap;gap:6px;}
   .brand{font-size:1rem;}
   nav .links{gap:14px;}
   nav .links a{font-size:.8rem;}
-  .chart .t{font-size:1.15rem;}
+  .shots{gap:8px;}
+  .shots figcaption{font-size:.72rem;}
+  .coins{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-sm);}
+  .coin{padding:var(--space-md);}
+  .ways{grid-template-columns:1fr;}
+  .cta{padding:16px 28px;}
+  .band{padding:var(--space-lg) var(--space-md);}
+}
+@media (max-width:360px){
+  .cta{padding:14px 18px;font-size:1rem;}
 }
 </style>
 </head>
@@ -107,34 +120,39 @@ footer a{color:var(--color-ink-soft);font-weight:700;text-decoration:none;white-
 <div class="wrap">
 
 <nav>
-  <a class="brand" href="./"><span class="dot"></span>がんばりおこづかい帳</a>
+  <a class="brand" href="./"><img src="icon.png" alt="">まごコイン</a>
   <div class="links"><a href="support.html">サポート</a><a href="privacy.html">プライバシー</a></div>
 </nav>
 
 <header class="hero">
-  <span class="eyebrow">知育おこづかい帳</span>
-  <h1>つづけるほど、<br><span class="g">ふえていく。</span></h1>
-  <p class="sub">記録するのは、親。ポチッと押すだけ。続けた分だけ増えるおこづかいで、子どもは<b>「続けると得をする」</b>を、実際のお金で体で覚える。</p>
-  <a class="cta" href="https://apps.apple.com/jp/app/id6788984969">App Store でダウンロード<small>iPhone用・買い切り</small></a>
-  <div class="chart" role="img" aria-label="連続日数がのびるとボーナス倍率が上がるグラフ。1日で1.0倍、3日で1.1倍、7日で1.3倍、14日で1.5倍">
-    <div class="t">続けるほど、ボーナスが伸びる</div>
-    <div class="d">連続日数がのびると倍率アップ。1日サボるとリセット。</div>
-    <div class="bars">
-      <div class="bar dim"><span class="m">×1.0</span><div class="col" style="height:28%"></div><span class="day">1日</span></div>
-      <div class="bar dim"><span class="m">×1.1</span><div class="col" style="height:44%"></div><span class="day">3日</span></div>
-      <div class="bar"><span class="m">×1.3</span><div class="col" style="height:68%"></div><span class="day">7日</span></div>
-      <div class="bar"><span class="m">×1.5</span><div class="col" style="height:100%"></div><span class="day">14日</span></div>
-    </div>
+  <span class="eyebrow">複利おこづかい帳</span>
+  <h1>コインが、<br><span class="g">コインをうむ。</span></h1>
+  <p class="sub">タスクを記録すると、コインがびんに落ちる。続けると倍率が上がり、貯めると利息の「こコイン」が生まれる。<b>「複利」</b>のしくみを、子どもが自分のおこづかいで体験できる知育おこづかい帳です。</p>
+  <a class="cta" href="https://apps.apple.com/jp/app/id6788984969">App Store でダウンロード<small>iPhone用</small></a>
+  <div class="shots">
+    <figure><img src="shot-2.webp" width="600" height="1298" alt="タスクを押すと、コインがびんに落ちる画面"><figcaption>タスクを押すと、コインが落ちる</figcaption></figure>
+    <figure><img src="shot-3.webp" width="600" height="1298" alt="利息が「りそくぶくろ」で届く画面"><figcaption>利息は「りそくぶくろ」で届く</figcaption></figure>
+    <figure><img src="shot-4.webp" width="600" height="1298" alt="タイムマシンで3年後のびんを見る画面"><figcaption>3年後のびんをのぞける</figcaption></figure>
   </div>
 </header>
 
 <section>
-  <h2 class="sec-h">「貯める」より、「続ける」。</h2>
-  <p class="sec-d">つみたて投資が効くのは、やめないから。複利の力を引き出すのは、才能でも運でもなく<b>「続けたという事実」</b>です。このアプリは、その感覚を子どものうちに育てます。</p>
-  <div class="feats">
-    <div class="feat"><div class="ic" style="background:var(--color-green)">×</div><h3>連続ボーナス</h3><p>お手伝いや日課を続けた日数で、もらえるボーナスの倍率がアップ。サボるとリセット。つみたてと同じ構造。</p></div>
-    <div class="feat"><div class="ic" style="background:var(--color-amber)">¥</div><h3>もくひょう貯金</h3><p>「ほしいもの」までの道のりが見える。毎日つづけると何日でとどくかも計算してくれる。</p></div>
-    <div class="feat"><div class="ic" style="background:var(--color-blue)">?</div><h3>まめちしき30</h3><p>「複利ってなに?」「銀行のしごとって?」おかねの知識が、まいにちひとくちずつ届く。</p></div>
+  <h2 class="sec-h">コインの色で、中身がわかる。</h2>
+  <p class="sec-d">ポイントは、びんの中のコインで見えます。利息が利息をうむと、<b>まごコイン</b>が生まれる。それが複利です。</p>
+  <div class="coins">
+    <div class="coin"><div class="dot" style="background:var(--color-amber)"></div><h3>がんばりコイン</h3><p>タスクでもらったコイン</p></div>
+    <div class="coin"><div class="dot" style="background:var(--color-blue)"></div><h3>ボーナスコイン</h3><p>続けたごほうびのコイン</p></div>
+    <div class="coin"><div class="dot" style="background:var(--color-green)"></div><h3>こコイン</h3><p>利息で生まれたコイン</p></div>
+    <div class="coin"><div class="dot" style="background:var(--color-red)"></div><h3>まごコイン</h3><p>利息の利息で生まれたコイン</p></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec-h">ふえ方は、家庭に合わせて選べる。</h2>
+  <p class="sec-d">どちらか、両方、またはどちらも使わずふつうのおこづかい帳としても使えます。</p>
+  <div class="ways">
+    <div class="way streak"><h3>つづけるボーナス</h3><p>宿題やお手伝いを休まず続けると、もらえるポイントの倍率が少しずつ上がります。休むと元に戻ります。</p></div>
+    <div class="way save"><h3>ためるボーナス</h3><p>貯めているポイントに、毎週(または毎月)利息がつきます。利息にも利息がつく「複利」です。利息は親が払います。</p></div>
   </div>
 </section>
 
@@ -142,8 +160,8 @@ footer a{color:var(--color-ink-soft);font-weight:700;text-decoration:none;white-
   <div class="parent">
     <svg class="hanamaru" viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="48" fill="none" stroke="#E4634B" stroke-width="6"/><path d="M55 26c6 13 19 15 19 15-11 4-9 19-9 19-5-10-19-8-19-8 10-5 9-26 9-26z" fill="#E4634B"/><text x="55" y="92" text-anchor="middle" font-weight="900" font-size="16" fill="#E4634B" font-family="M PLUS Rounded 1c">できたね</text></svg>
     <div class="txt">
-      <h2 class="sec-h">親は、ポチッと押すだけ。</h2>
-      <p class="sec-d" style="margin-bottom:0">できたらその場でワンタップ。めんどうな入力はなし。お手伝いの単価も、ボーナスの上がり方も、<b>わが家のルール</b>で自由に決められます。きょうだいの別々の管理もOK。</p>
+      <h2 class="sec-h">記録は、親がポチッと押すだけ。</h2>
+      <p class="sec-d" style="margin-bottom:0">できたタスクを親のスマホでタップするだけ。コインがびんに落ちるところを、子どもと一緒に見てください。倍率の上がり方・利率・1ポイントの価値・月の上限は<b>わが家のルール</b>で決められ、ポイントは決めたレートで本物のおこづかいに換えられます。きょうだい別々の記録や、「ほしいもの」までの目標、毎日ひとつの「おかねのまめちしき」もあります。</p>
     </div>
   </div>
 </section>
@@ -153,10 +171,9 @@ footer a{color:var(--color-ink-soft);font-weight:700;text-decoration:none;white-
     <h2 class="sec-h">おかねの知育だから、おかねに誠実に。</h2>
     <ul>
       <li>広告なし<small>「もっと買え」を子どもに見せない</small></li>
-      <li>月額なし・追加課金なし<small>「気づいたら引き落とし」をしない</small></li>
-      <li>データは端末の中だけ<small>外部に送信しません</small></li>
+      <li>アカウント登録なし・アプリ内課金なし<small>名前もメールも入れずに使える</small></li>
+      <li>データは端末の中だけ<small>外部に送信しません。バックアップの保存と復元に対応</small></li>
     </ul>
-    <p class="once">一度買ったら、ずっと使える。追加で払うものはありません。</p>
   </div>
 </section>
 
@@ -167,7 +184,7 @@ footer a{color:var(--color-ink-soft);font-weight:700;text-decoration:none;white-
 <section>
   <div class="band">
     <div class="h">三日坊主だったうちの子の、<br>「あしたもやる」が始まった。</div>
-    <a class="cta" href="https://apps.apple.com/jp/app/id6788984969">App Store でダウンロード<small>iPhone用・買い切り</small></a>
+    <a class="cta" href="https://apps.apple.com/jp/app/id6788984969">App Store でダウンロード<small>iPhone用</small></a>
   </div>
 </section>
 
@@ -177,7 +194,8 @@ footer a{color:var(--color-ink-soft);font-weight:700;text-decoration:none;white-
     <a href="privacy.html">プライバシーポリシー</a>
     <a href="mailto:jien0708@yahoo.co.jp">お問い合わせ</a>
   </div>
-  <p>© 2026 がんばりおこづかい帳</p>
+  <p>日本語・English・繁體中文・한국어・Español に対応(旧名: がんばりおこづかい帳)</p>
+  <p>© 2026 まごコイン</p>
 </footer>
 
 </div>
